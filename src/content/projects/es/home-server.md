@@ -18,7 +18,7 @@ decisions:
   - title: Dos caminos de aviso
     why: La Pi avisa las fallas por Discord, pero una máquina apagada no puede avisar que se apagó. Por eso un servicio externo me avisa cuando la Pi deja de dar señales.
   - title: Versiones fijas en lugar de actualizaciones automáticas
-    why: En el pasado algunas versiones dieron errores y hubo que cambiarlas. Ahora actualizo a mano, un servicio por vez, con forma de volver a la versión anterior.
+    why: En el pasado algunas versiones dieron errores y hubo que cambiarlas. Las actualizaciones se hacen a mano, un servicio por vez y con forma de volver a la versión anterior.
 limits:
   - Es un solo equipo, sin redundancia.
   - La recuperación completa en una tarjeta SD nueva está documentada, pero no la ensayé.
@@ -29,7 +29,7 @@ limits:
 
 Una Raspberry Pi 4 en casa que corre tres cosas en Docker: Pi-hole, una VPN con WireGuard y un bot de Discord escrito en Python que publica noticias y cumpleaños.
 
-Pi-hole filtra el DNS de algunos de mis equipos, no de toda la casa. WireGuard nos da acceso remoto a mí y a algunas amistades.
+Pi-hole filtra el DNS de algunos de mis equipos, no de toda la casa. WireGuard me da acceso remoto a mí y a algunos amigos.
 
 ## Qué problema resuelve
 
@@ -41,4 +41,4 @@ Cada 5 minutos la Pi se revisa a sí misma y a sus servicios. Manda un mensaje a
 
 Todos los días restic hace un backup cifrado en un disco distinto al de los datos, y mi PC trae una segunda copia. El backup conserva 7 versiones diarias, 4 semanales y 3 mensuales, y se verifica cada semana. Probé restaurar desde la copia de la PC.
 
-Las versiones de los contenedores están fijadas, así que nada se actualiza solo.
+Las versiones de los contenedores están fijadas: cambian solo cuando yo lo decido.
