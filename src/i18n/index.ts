@@ -26,6 +26,7 @@ const en = {
 		'I’m Mini. These are three systems I built and run. Follow a line to see how each one works. Remote, UTC−3.',
 	caseStudy: 'Case study',
 	alsoTitle: 'Also running in a browser near you',
+	openSite: 'open the site',
 	also: {
 		warCouncil: {
 			alt: 'War Council start screen',
@@ -75,6 +76,7 @@ const es: typeof en = {
 		'Soy Mini. Estos son tres sistemas que armé y mantengo funcionando. Seguí una línea para ver cómo funciona cada uno. Remoto, UTC−3.',
 	caseStudy: 'Ver el caso',
 	alsoTitle: 'También andan en tu navegador',
+	openSite: 'abrir el sitio',
 	also: {
 		warCouncil: {
 			alt: 'Pantalla de inicio de War Council',

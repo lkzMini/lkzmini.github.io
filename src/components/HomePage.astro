@@ -18,10 +18,29 @@ const t = ui[locale];
 const projects = await getProjects(locale);
 const featured = projects.filter((project) => project.entry.data.card);
 
+const site = 'https://lkzmini.github.io';
 const also = [
-	{ name: 'War Council', image: warCouncil, position: 'center', ...t.also.warCouncil },
-	{ name: 'Dalbit', image: dalbit, position: 'left', ...t.also.dalbit },
-	{ name: 'Quiet Signal', image: quietSignal, position: 'right', ...t.also.quietSignal },
+	{
+		name: 'War Council',
+		url: `${site}/War-Council/`,
+		image: warCouncil,
+		position: 'center',
+		...t.also.warCouncil,
+	},
+	{
+		name: 'Dalbit',
+		url: `${site}/dalbit-korean/`,
+		image: dalbit,
+		position: 'left',
+		...t.also.dalbit,
+	},
+	{
+		name: 'Quiet Signal',
+		url: `${site}/quiet-signal/`,
+		image: quietSignal,
+		position: 'right',
+		...t.also.quietSignal,
+	},
 ];
 ---
 
@@ -56,14 +75,16 @@ const also = [
 				{
 					also.map((item) => (
 						<li>
-							<Image
-								class={`thumb ${item.position}`}
-								src={item.image}
-								alt={item.alt}
-								widths={[360, 540, 720, item.image.width]}
-								sizes="(min-width: 860px) 384px, calc(100vw - 40px)"
-							/>
-							<h3>{item.name}</h3>
+							<a href={item.url} aria-label={`${item.name}: ${t.openSite}`}>
+								<Image
+									class={`thumb ${item.position}`}
+									src={item.image}
+									alt={item.alt}
+									widths={[360, 540, 720, item.image.width]}
+									sizes="(min-width: 860px) 384px, calc(100vw - 40px)"
+								/>
+								<h3>{item.name}</h3>
+							</a>
 							<p>{item.text}</p>
 						</li>
 					))
@@ -165,6 +186,11 @@ const also = [
 
 	.thumb.right {
 		object-position: right;
+	}
+
+	li a {
+		display: block;
+		text-decoration: none;
 	}
 
 	h3 {
