@@ -14,6 +14,10 @@ npm run build     # static site in dist/
 npm run preview   # serve dist/
 ```
 
+## Deploy
+
+Every push to `main` builds the site and publishes it to GitHub Pages.
+
 ## Add a project
 
 1. Put its images in `src/content/projects/images/<slug>/`.

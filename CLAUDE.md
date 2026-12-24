@@ -48,4 +48,9 @@ natural, uses voseo, and is professional and gender-neutral.
 - Every page has title, description, Open Graph, canonical, hreflang and a sitemap entry.
 - Keyboard navigation, visible focus, AA contrast, `prefers-reduced-motion`, no horizontal scroll
   from 360 px.
-- Do not push, create the remote repository or set up deployment unless asked.
+
+## Publishing
+
+- A push to `main` publishes the site (`.github/workflows/deploy.yml`). Always ask the owner for
+  confirmation before pushing to `main`.
+- The repository is public: everything committed, history included, follows the privacy rules.
