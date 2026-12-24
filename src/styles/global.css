@@ -1,0 +1,105 @@
+@import '@fontsource-variable/archivo/wght.css';
+
+:root {
+	--bg: #191b1f;
+	--text: #f3f3f1;
+	--text-lead: #cfd1d6;
+	--text-muted: #b9bcc4;
+	--white: #ffffff;
+	--card-text: #4a4d55;
+
+	--orange: #ff6b4a;
+	--orange-ink: #1a0f0b;
+	--blue: #5b9bff;
+	--blue-ink: #07152c;
+	--yellow: #f2c230;
+	--yellow-ink: #1d1804;
+
+	--font: 'Archivo Variable', Archivo, system-ui, sans-serif;
+	--width: 1200px;
+	--gutter: clamp(20px, 4vw, 40px);
+	--radius: 8px;
+}
+
+html {
+	background: var(--bg);
+	color-scheme: dark;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font);
+	font-size: 17px;
+	line-height: 1.55;
+	color: var(--text);
+	background: var(--bg);
+	overflow-wrap: break-word;
+}
+
+a {
+	color: inherit;
+}
+
+a:hover {
+	opacity: 0.75;
+}
+
+a:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Same box model as the design: the 1200px limit applies to the content box. */
+.wrap {
+	max-width: var(--width);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+/* Project colors: a band background with its readable ink. */
+.color-orange {
+	--accent: var(--orange);
+	--accent-ink: var(--orange-ink);
+}
+
+.color-blue {
+	--accent: var(--blue);
+	--accent-ink: var(--blue-ink);
+}
+
+.color-yellow {
+	--accent: var(--yellow);
+	--accent-ink: var(--yellow-ink);
+}
+
+.band {
+	background: var(--accent);
+	color: var(--accent-ink);
+}
+
+.skip-link {
+	position: absolute;
+	left: 12px;
+	top: -100px;
+	z-index: 1;
+	padding: 10px 16px;
+	background: var(--white);
+	color: var(--bg);
+	font-weight: 700;
+}
+
+.skip-link:focus {
+	top: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}

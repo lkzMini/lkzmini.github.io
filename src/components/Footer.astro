@@ -1,0 +1,49 @@
+---
+import { ui, type Locale } from '../i18n';
+
+interface Props {
+	locale: Locale;
+}
+
+const t = ui[Astro.props.locale];
+---
+
+<footer id="contact">
+	<div class="wrap inner">
+		<h2>{t.footerTitle}</h2>
+		<address>
+			<a href="mailto:lkz.mini@gmail.com">lkz.mini@gmail.com</a>
+			<a href="https://github.com/lkzMini">github.com/lkzMini</a>
+		</address>
+	</div>
+</footer>
+
+<style>
+	.inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 32px;
+		padding-block: clamp(48px, 6vw, 80px);
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(34px, 5vw, 60px);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+	}
+
+	address {
+		display: flex;
+		flex-direction: column;
+		font-style: normal;
+		font-size: 20px;
+		font-weight: 700;
+	}
+
+	address a {
+		padding: 10px 0;
+	}
+</style>

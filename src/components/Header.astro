@@ -1,0 +1,63 @@
+---
+import { localePath, otherLocale, ui, type Locale } from '../i18n';
+
+interface Props {
+	locale: Locale;
+	path: string;
+}
+
+const { locale, path } = Astro.props;
+const t = ui[locale];
+const home = localePath(locale, '/');
+const other = otherLocale(locale);
+---
+
+<header class="wrap">
+	<a class="brand" href={home}>
+		<img src="/favicon.svg" alt="" width="44" height="44" />lkzMini
+	</a>
+	<nav aria-label={t.navLabel}>
+		<a href={`${home}#work`}>{t.work}</a>
+		<a href={`${home}#about`}>{t.about}</a>
+		<a href="#contact">{t.contact}</a>
+		<a class="language" href={localePath(other, path)} lang={other} hreflang={other}>
+			{ui[other].languageName}
+		</a>
+	</nav>
+</header>
+
+<style>
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 32px;
+		padding-block: 24px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-weight: 800;
+		font-size: 22px;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 28px;
+		font-weight: 500;
+	}
+
+	nav a {
+		padding: 10px 0;
+		text-decoration: none;
+	}
+
+	.language {
+		color: var(--text-muted);
+	}
+</style>
