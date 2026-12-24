@@ -42,6 +42,7 @@ screenshots:
     caption: Video editor, with voice-over recording.
 links:
   - { label: Source code on GitHub, url: 'https://github.com/lkzMini/pixelsaurr' }
+  - { label: Latest release, url: 'https://github.com/lkzMini/pixelsaurr/releases/latest' }
 ---
 
 ## What it is

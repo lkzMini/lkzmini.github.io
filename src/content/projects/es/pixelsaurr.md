@@ -42,6 +42,7 @@ screenshots:
     caption: Editor de video, con grabación de voz en off.
 links:
   - { label: Código en GitHub, url: 'https://github.com/lkzMini/pixelsaurr' }
+  - { label: Último release, url: 'https://github.com/lkzMini/pixelsaurr/releases/latest' }
 ---
 
 ## Qué es
