@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedProject from './FeaturedProject.astro';
+import Line from './Line.astro';
+import warCouncil from '../assets/web/war-council.jpg';
+import dalbit from '../assets/web/dalbit.jpg';
+import quietSignal from '../assets/web/quiet-signal.jpg';
+import { localePath, ui, type Locale } from '../i18n';
+import { getProjects } from '../lib/projects';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const projects = await getProjects(locale);
+const featured = projects.filter((project) => project.entry.data.card);
+
+const also = [
+	{ name: 'War Council', image: warCouncil, position: 'center', ...t.also.warCouncil },
+	{ name: 'Dalbit', image: dalbit, position: 'left', ...t.also.dalbit },
+	{ name: 'Quiet Signal', image: quietSignal, position: 'right', ...t.also.quietSignal },
+];
+---
+
+<BaseLayout locale={locale} path="/" title={t.homeTitle} description={t.homeDescription}>
+	<section class="wrap hero">
+		<h1>{t.heroTitle}</h1>
+		<p class="lead">{t.heroLead}</p>
+		<div class="lines">
+			{
+				projects.map(({ slug, entry }) => (
+					<div class={`color-${entry.data.color}`}>
+						<h2>
+							<a href={localePath(locale, `/projects/${slug}/`)}>{entry.data.lineTitle}</a>
+						</h2>
+						<Line stations={entry.data.stations} />
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	{
+		featured.map((project, i) => (
+			<FeaturedProject locale={locale} project={project} id={i === 0 ? 'work' : undefined} />
+		))
+	}
+
+	<section class="also" aria-labelledby="also-title">
+		<div class="wrap inner">
+			<h2 id="also-title">{t.alsoTitle}</h2>
+			<ul role="list">
+				{
+					also.map((item) => (
+						<li>
+							<Image
+								class={`thumb ${item.position}`}
+								src={item.image}
+								alt={item.alt}
+								widths={[360, 540, 720, item.image.width]}
+								sizes="(min-width: 860px) 384px, calc(100vw - 40px)"
+							/>
+							<h3>{item.name}</h3>
+							<p>{item.text}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section id="about" class="band color-yellow" aria-labelledby="about-title">
+		<div class="wrap about">
+			<h2 id="about-title">{t.aboutTitle}</h2>
+			<div>
+				{t.aboutText.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		padding-block: clamp(24px, 4vw, 56px) clamp(48px, 6vw, 88px);
+	}
+
+	h1 {
+		max-width: 13em;
+		margin: 0;
+		font-size: clamp(38px, 5.6vw, 72px);
+		font-weight: 700;
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+
+	.lead {
+		max-width: 36em;
+		margin: 24px 0 0;
+		color: var(--text-lead);
+		font-size: 20px;
+		line-height: 1.45;
+	}
+
+	.lines {
+		display: flex;
+		flex-direction: column;
+		gap: 44px;
+		margin-top: clamp(40px, 5vw, 64px);
+	}
+
+	.lines h2 {
+		margin: 0 0 18px;
+		font-size: 22px;
+		font-weight: 700;
+	}
+
+	.lines h2 a {
+		text-decoration: none;
+	}
+
+	.also {
+		background: var(--white);
+		color: var(--bg);
+	}
+
+	.also .inner {
+		padding-block: clamp(48px, 6vw, 80px);
+	}
+
+	.also h2,
+	.about h2 {
+		margin: 0;
+		font-size: clamp(30px, 3.4vw, 42px);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.also h2 {
+		margin-bottom: 28px;
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+		gap: 28px 24px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.thumb {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--radius);
+	}
+
+	.thumb.left {
+		object-position: left;
+	}
+
+	.thumb.right {
+		object-position: right;
+	}
+
+	h3 {
+		margin: 14px 0 4px;
+		font-size: 21px;
+	}
+
+	li p {
+		margin: 0;
+		color: var(--card-text);
+	}
+
+	.about {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 28px 64px;
+		padding-block: clamp(48px, 6vw, 80px);
+	}
+
+	.about h2 {
+		flex: 1 1 300px;
+		text-wrap: balance;
+	}
+
+	.about div {
+		display: flex;
+		flex: 1 1 480px;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.about p {
+		margin: 0;
+	}
+</style>

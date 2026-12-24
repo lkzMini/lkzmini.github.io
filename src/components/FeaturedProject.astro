@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import { localePath, ui, type Locale } from '../i18n';
+import type { Project } from '../lib/projects';
+
+interface Props {
+	locale: Locale;
+	project: Project;
+	id?: string;
+}
+
+const { locale, project, id } = Astro.props;
+const { name, tagline, color, card } = project.entry.data;
+const t = ui[locale];
+---
+
+{
+	card && (
+		<section id={id} class={`band color-${color}`} aria-labelledby={`${project.slug}-title`}>
+			<div class="wrap inner">
+				<div class="text">
+					<h2 id={`${project.slug}-title`}>{name}</h2>
+					<p class="tagline">{tagline}</p>
+					<p class="summary">{card.summary}</p>
+					<div class="links">
+						<a href={localePath(locale, `/projects/${project.slug}/`)}>
+							{t.caseStudy}
+							<span class="visually-hidden">: {name}</span>
+						</a>
+						{card.link && (
+							<a href={card.link.url}>
+								{card.link.label}
+								<span class="visually-hidden">: {name}</span>
+							</a>
+						)}
+					</div>
+				</div>
+				<Image
+					class="shot"
+					src={card.image}
+					alt={card.imageAlt}
+					widths={[400, 640, 800, 1080, card.image.width]}
+					sizes="(min-width: 1000px) 680px, calc(100vw - 40px)"
+				/>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 32px 56px;
+		padding-block: clamp(40px, 5vw, 72px);
+	}
+
+	.text {
+		flex: 1 1 340px;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(34px, 4vw, 50px);
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+	}
+
+	.tagline {
+		margin: 12px 0 0;
+		font-size: 20px;
+		line-height: 1.45;
+		font-weight: 500;
+	}
+
+	.summary {
+		margin: 14px 0 0;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 28px;
+		margin-top: 12px;
+		font-weight: 700;
+	}
+
+	.links a {
+		padding: 10px 0;
+	}
+
+	.shot {
+		flex: 1 1 540px;
+		min-width: 0;
+		width: 540px;
+		border-radius: var(--radius);
+	}
+</style>

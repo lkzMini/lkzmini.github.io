@@ -1,0 +1,67 @@
+---
+interface Props {
+	stations: { name: string; detail: string }[];
+}
+
+const { stations } = Astro.props;
+---
+
+<ol role="list">
+	{
+		stations.map((station) => (
+			<li>
+				<p class="name">{station.name}</p>
+				<p class="detail">{station.detail}</p>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	ol {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+		row-gap: 24px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		border-top: 10px solid var(--accent);
+		padding-right: 18px;
+	}
+
+	li:last-child {
+		padding-right: 0;
+	}
+
+	/* The station: a ring sitting on the line. */
+	li::before {
+		content: '';
+		display: block;
+		box-sizing: border-box;
+		width: 18px;
+		height: 18px;
+		margin: -18px 0 0 6px;
+		border: 6px solid var(--bg);
+		border-radius: 50%;
+		outline: 5px solid var(--white);
+		background: var(--bg);
+	}
+
+	p {
+		margin: 0;
+	}
+
+	.name {
+		margin-top: 16px;
+		font-weight: 700;
+	}
+
+	.detail {
+		margin-top: 2px;
+		color: var(--text-muted);
+		font-size: 16px;
+	}
+</style>
