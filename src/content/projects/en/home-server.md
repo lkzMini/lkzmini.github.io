@@ -18,4 +18,4 @@ A Raspberry Pi 4 at home that stays on.
 
 ## How it works
 
-It runs Docker. Pi-hole is the DNS server for the house. WireGuard, a VPN, is configured by hand. A Discord bot written in Python posts news and birthdays.
+Everything runs in Docker, including Pi-hole and WireGuard. Pi-hole is the DNS server for the house. WireGuard, a VPN, is configured by hand, without PiVPN or wg-easy, and it also gives access to a few friends. A Discord bot written in Python posts news and birthdays.

@@ -15,7 +15,8 @@ Portfolio site of lkzMini. Read [AGENTS.md](AGENTS.md) for the dev server and As
 - `src/i18n/index.ts`: interface strings and home page texts for both languages.
 - `src/components/`, `src/layouts/`: pages are thin wrappers in `src/pages/`.
 - `src/styles/global.css`: color and spacing variables. Component styles are scoped.
-- `design/`: approved home page design and reference images. Follow its colors, sizes and texts.
+- `design/`: approved home page design and reference images. A local folder, ignored by git, so it
+  is missing from a fresh clone. When present, follow its colors, sizes and texts.
 
 ## Language
 
@@ -26,8 +27,9 @@ natural, uses voseo, and is professional and gender-neutral.
 
 - Do not invent data, metrics, clients or experience. Verify every technical claim in its source.
 - Project sources are read-only. If information is missing, make the page shorter.
-- Home server facts are limited to: Raspberry Pi 4 with Docker, Pi-hole, WireGuard configured by
-  hand, and a Python Discord bot that posts news and birthdays.
+- Home server facts are limited to: a Raspberry Pi 4 where everything runs in Docker, including
+  Pi-hole and WireGuard; WireGuard configured by hand, without PiVPN or wg-easy, also giving access
+  to a few friends; and a Python Discord bot that posts news and birthdays.
 
 ## Privacy rules
 
