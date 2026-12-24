@@ -1,43 +1,52 @@
-# Astro Starter Kit: Minimal
+# lkzmini.github.io
+
+Portfolio of lkzMini: a static site built with [Astro](https://astro.build), in English (`/`) and
+Spanish (`/es/`). No UI framework, no analytics and no client-side JavaScript.
+
+## Run it
+
+Needs Node.js 22.23.4 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev       # development server
+npm run build     # static site in dist/
+npm run preview   # serve dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Add a project
 
-## 🚀 Project Structure
+1. Put its images in `src/content/projects/images/<slug>/`.
+2. Add `src/content/projects/en/<slug>.md` and `src/content/projects/es/<slug>.md`.
 
-Inside of your Astro project, you'll see the following folders and files:
+The home page, both project pages and the sitemap pick it up. The build fails if a translation is
+missing or the front matter does not match the schema in [src/content.config.ts](src/content.config.ts).
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```yaml
+---
+name: My project
+description: Meta description, 50 to 200 characters long.
+tagline: One sentence under the name.
+order: 4                      # position on the home page
+color: blue                   # orange, blue or yellow
+lineTitle: 'My project: from A to B'
+stations:                     # 2 to 6 stops of the line
+  - { name: A, detail: Short note }
+  - { name: B, detail: Short note }
+card:                         # optional colored section on the home page
+  summary: Two sentences.
+  image: ../images/my-project/main.png
+  imageAlt: What the image shows
+  link: { label: Source, url: 'https://example.com' }
+decisions:                    # optional, 3 or 4
+  - { title: What was decided, why: The reason. }
+limits: []                    # optional
+screenshots:                  # optional
+  - { image: ../images/my-project/shot.png, alt: What it shows, caption: Caption }
+links: []                     # optional, https only
+---
+
+## What it is
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The Markdown body holds the free sections: what it is, the problem it solves and how it works.
