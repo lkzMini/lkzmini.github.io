@@ -27,9 +27,27 @@ natural, uses voseo, and is professional and gender-neutral.
 
 - Do not invent data, metrics, clients or experience. Verify every technical claim in its source.
 - Project sources are read-only. If information is missing, make the page shorter.
-- Home server facts are limited to: a Raspberry Pi 4 where everything runs in Docker, including
-  Pi-hole and WireGuard; WireGuard configured by hand, without PiVPN or wg-easy, also giving access
-  to a few friends; and a Python Discord bot that posts news and birthdays.
+- Home server facts are limited to:
+  - A Raspberry Pi 4 with Docker running Pi-hole, WireGuard and a Python Discord bot that posts news
+    and birthdays.
+  - Pi-hole filters DNS for some of the owner's devices, not the whole house.
+  - WireGuard gives remote access to the owner and a few friends. It was configured by hand because
+    PiVPN gave errors and was complex to maintain.
+  - Starting point: no automatic backups, no alerts, containers on `latest`.
+  - Backups: a daily encrypted restic copy on a different disk from the data, plus a second copy the
+    PC pulls from the Pi. The Pi holds no credentials for the PC. Keeps 7 daily, 4 weekly and 3
+    monthly, verified weekly. A restore from the PC copy was tested.
+  - Alerts: a check every 5 minutes posts to Discord on failure and on recovery. An external service
+    warns when the Pi stops sending signals.
+  - Container versions are pinned. Updates are manual, one at a time, with rollback, because some
+    versions gave errors in the past.
+  - Limits: a single machine with no redundancy; full recovery on a new SD card is documented but not
+    rehearsed; the VPN is not checked from outside.
+- The home server repository is private and local: no screenshots of it and no links to its code.
+- Never publish anything about the home server that helps an attacker: exact versions, pending
+  updates, ports, IP addresses, paths, domains, device names, task schedules, or details of remote
+  administration, privileges, file sharing, the router or power (supply and voltage). Do not name the
+  external alert service.
 
 ## Privacy rules
 
